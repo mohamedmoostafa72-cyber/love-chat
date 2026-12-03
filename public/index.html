@@ -126,3 +126,41 @@ $('msgInput').onkeydown = e => { if (e.key === 'Enter') send(); };
 $('menuBtn').onclick = () => $('side').classList.toggle('open');
 
 function add(el) { $('msgs').appendChild(el); $('msgs').scrollTop = $('msgs').scrollHeight; }
+
+function renderMsg(m) {
+  const mine = me && m.name === me.name;
+  const d = document.createElement('div');
+  d.className = 'msg' + (mine ? ' mine' : '');
+  d.dataset.id = m.id;
+  const n = document.createElement('div'); n.className = 'n'; n.textContent = m.name;
+  const t = document.createElement('div'); t.textContent = m.text;
+  const f = document.createElement('div'); f.className = 'f';
+  const tm = document.createElement('span');
+  tm.textContent = new Date(m.time).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  f.appendChild(tm);
+  if (!mine) {
+    const rb = document.createElement('button'); rb.className = 'rep'; rb.textContent = '⚠️ إبلاغ';
+    rb.onclick = () => {
+      if (!confirm('عاوز تبلّغ الإدارة عن الرسالة دي؟')) return;
+      socket.emit('report', m.id, res => { alert(res.error || 'تم إرسال البلاغ للإدارة، شكرًا'); rb.remove(); });
+    };
+    f.appendChild(rb);
+  }
+  d.append(n, t, f);
+  add(d);
+}
+
+socket.on('history', list => { $('msgs').innerHTML = ''; list.forEach(renderMsg); });
+socket.on('message', renderMsg);
+socket.on('system', text => { const d = document.createElement('div'); d.className = 'system'; d.textContent = text; add(d); });
+socket.on('users', list => {
+  $('userList').innerHTML = '';
+  list.forEach(u => { const d = document.createElement('div'); d.className = 'user'; d.textContent = u; $('userList').appendChild(d); });
+});
+socket.on('switched', data => { setRoom(data.room); $('msgs').innerHTML = ''; data.history.forEach(renderMsg); });
+socket.on('deleted', id => { const el = document.querySelector('.msg[data-id="' + id + '"]'); if (el) el.remove(); });
+socket.on('cleared', () => { $('msgs').innerHTML = ''; });
+socket.on('kicked', () => { alert('تم طردك من الشات بواسطة الإدارة'); location.reload(); });
+</script>
+</body>
+</html>
