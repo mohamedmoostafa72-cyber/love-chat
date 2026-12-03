@@ -45,3 +45,53 @@
   }
 </style>
 </head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <h1>💜 شات الحب</h1>
+    <input type="text" id="nameInput" placeholder="اكتب اسمك" maxlength="20">
+    <select id="roomSelect"></select>
+    <label class="agree">
+      <input type="checkbox" id="agree">
+      <span>عمري 18 سنة أو أكتر، وموافق على <a href="/policy.html" target="_blank">شروط الاستخدام وسياسة الخصوصية</a></span>
+    </label>
+    <div class="note">الرسايل بتتحفظ 7 أيام بس، والإدارة بتراجع الرسايل اللي بيتبلّغ عنها.</div>
+    <button id="joinBtn">ادخل الشات</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<div id="chat">
+  <div class="side" id="side">
+    <h3>الغرف</h3>
+    <div id="roomList"></div>
+    <h3>المتواجدين</h3>
+    <div id="userList"></div>
+    <a href="/policy.html" target="_blank">الشروط وسياسة الخصوصية</a>
+  </div>
+  <div class="main">
+    <div class="top"><button id="menuBtn">☰</button><span id="roomTitle"></span></div>
+    <div id="msgs"></div>
+    <div class="send">
+      <input id="msgInput" placeholder="اكتب رسالتك..." maxlength="500">
+      <button id="sendBtn">إرسال</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+let me = null;
+const $ = id => document.getElementById(id);
+
+socket.on('rooms', rooms => {
+  $('roomSelect').innerHTML = ''; $('roomList').innerHTML = '';
+  rooms.forEach(r => {
+    const o = document.createElement('option'); o.textContent = r; $('roomSelect').appendChild(o);
+    const d = document.createElement('div'); d.className = 'room'; d.textContent = '# ' + r; d.dataset.room = r;
+    d.onclick = () => { socket.emit('switchRoom', r); $('side').classList.remove('open'); };
+    $('roomList').appendChild(d);
+  });
+});
