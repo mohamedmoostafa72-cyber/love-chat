@@ -11,4 +11,118 @@
   h1 { color:#6c3ce0; margin-bottom:15px; }
   h2 { margin:25px 0 10px; color:#2a2140; }
   input, select { padding:10px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
-  button { padding:8px 14px; border:0; border-radius:8px; color:#fff; cursor:pointer; margin-left:6px;
+  button { padding:8px 14px; border:0; border-radius:8px; color:#fff; cursor:pointer; margin-left:6px; background:#6c3ce0; font-size:14px; }
+  button.red { background:#d33; }
+  button.gray { background:#888; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  #panel { display:none; }
+  #msg { color:#d33; margin:10px 0; min-height:20px; }
+  .card { background:#fff; border-radius:12px; padding:15px; margin-bottom:12px; box-shadow:0 1px 3px #0001; }
+  .card .meta { font-size:12px; color:#888; margin-bottom:8px; }
+  .bad { background:#ffe5e5; padding:8px; border-radius:8px; margin:8px 0; }
+  .ctx { font-size:13px; color:#555; border-right:3px solid #ddd; padding-right:8px; margin:4px 0; }
+  .empty { color:#888; }
+</style>
+</head>
+<body>
+
+<h1>🛡️ لوحة المشرف</h1>
+
+<div id="loginBox" class="row">
+  <input type="password" id="pass" placeholder="كلمة سر المشرف">
+  <button id="loginBtn">دخول</button>
+</div>
+<div id="msg"></div>
+
+<div id="panel">
+  <h2>البلاغات</h2>
+  <div id="reports"></div>
+
+  <h2>طرد مستخدم</h2>
+  <div class="row">
+    <input type="text" id="kickName" placeholder="اسم المستخدم">
+    <button class="red" id="kickBtn">طرد</button>
+  </div>
+
+  <h2>مسح رسايل غرفة</h2>
+  <div class="row">
+    <select id="roomSel"></select>
+    <button class="red" id="clearBtn">مسح كل رسايل الغرفة</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let pass = '';
+
+async function api(url, method, body) {
+  const r = await fetch(url, {
+    method: method || 'GET',
+    headers: { 'Content-Type': 'application/json', 'x-admin-pass': pass },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'حصل خطأ');
+  return j;
+}
+
+function fmt(t) { return new Date(t).toLocaleString('ar-EG'); }
+
+async function loadReports() {
+  const list = await api('/api/reports');
+  const box = $('reports');
+  box.innerHTML = '';
+  if (!list.length) { box.innerHTML = '<div class="empty">مفيش بلاغات دلوقتي 👍</div>'; return; }
+  list.forEach(r => {
+    const c = document.createElement('div'); c.className = 'card';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = 'بلاغ من: ' + r.reporter + ' • ' + fmt(r.time) + ' • الغرفة: ' + r.message.room;
+    c.appendChild(meta);
+    (r.context || []).forEach(m => {
+      const x = document.createElement('div'); x.className = 'ctx';
+      x.textContent = m.name + ': ' + m.text; c.appendChild(x);
+    });
+    const bad = document.createElement('div'); bad.className = 'bad';
+    bad.textContent = r.message.name + ': ' + r.message.text; c.appendChild(bad);
+    const row = document.createElement('div'); row.className = 'row';
+    const del = document.createElement('button'); del.className = 'red'; del.textContent = 'مسح الرسالة';
+    del.onclick = async () => { await api('/api/messages/' + r.message.id + '/delete', 'POST'); loadReports(); };
+    const kick = document.createElement('button'); kick.className = 'red'; kick.textContent = 'طرد ' + r.message.name;
+    kick.onclick = async () => { await api('/api/kick', 'POST', { name: r.message.name }); $('msg').textContent = 'تم طرد ' + r.message.name; };
+    const dis = document.createElement('button'); dis.className = 'gray'; dis.textContent = 'تجاهل البلاغ';
+    dis.onclick = async () => { await api('/api/reports/' + r.id + '/dismiss', 'POST'); loadReports(); };
+    row.append(del, kick, dis); c.appendChild(row);
+    box.appendChild(c);
+  });
+}
+
+async function login() {
+  pass = $('pass').value;
+  try {
+    await loadReports();
+    const rooms = await (await fetch('/api/rooms')).json();
+    $('roomSel').innerHTML = '';
+    rooms.forEach(r => { const o = document.createElement('option'); o.textContent = r; $('roomSel').appendChild(o); });
+    $('loginBox').style.display = 'none';
+    $('panel').style.display = 'block';
+    $('msg').textContent = '';
+    setInterval(() => loadReports().catch(() => {}), 15000);
+  } catch (e) { $('msg').textContent = e.message; }
+}
+
+$('loginBtn').onclick = login;
+$('pass').onkeydown = e => { if (e.key === 'Enter') login(); };
+$('kickBtn').onclick = async () => {
+  const name = $('kickName').value.trim(); if (!name) return;
+  try { await api('/api/kick', 'POST', { name }); $('msg').textContent = 'تم طرد ' + name; $('kickName').value = ''; }
+  catch (e) { $('msg').textContent = e.message; }
+};
+$('clearBtn').onclick = async () => {
+  const room = $('roomSel').value;
+  if (!confirm('متأكد إنك عاوز تمسح كل رسايل ' + room + '؟')) return;
+  try { await api('/api/rooms/clear', 'POST', { room }); $('msg').textContent = 'تم مسح رسايل ' + room; loadReports(); }
+  catch (e) { $('msg').textContent = e.message; }
+};
+</script>
+</body>
+</html>
