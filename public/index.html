@@ -95,3 +95,34 @@ socket.on('rooms', rooms => {
     $('roomList').appendChild(d);
   });
 });
+
+function setRoom(room) {
+  $('roomTitle').textContent = room;
+  document.querySelectorAll('.room').forEach(d => d.classList.toggle('active', d.dataset.room === room));
+}
+
+function join() {
+  if (!$('agree').checked) return $('err').textContent = 'لازم توافق على الشروط الأول';
+  socket.emit('join', { name: $('nameInput').value, room: $('roomSelect').value, agree: true }, res => {
+    if (res.error) return $('err').textContent = res.error;
+    me = res;
+    $('login').style.display = 'none';
+    $('chat').style.display = 'flex';
+    setRoom(res.room);
+    $('msgInput').focus();
+  });
+}
+$('joinBtn').onclick = join;
+$('nameInput').onkeydown = e => { if (e.key === 'Enter') join(); };
+
+function send() {
+  const t = $('msgInput').value.trim();
+  if (!t) return;
+  socket.emit('message', t);
+  $('msgInput').value = '';
+}
+$('sendBtn').onclick = send;
+$('msgInput').onkeydown = e => { if (e.key === 'Enter') send(); };
+$('menuBtn').onclick = () => $('side').classList.toggle('open');
+
+function add(el) { $('msgs').appendChild(el); $('msgs').scrollTop = $('msgs').scrollHeight; }
