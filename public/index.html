@@ -1,166 +1,584 @@
-<!DOCTYPE html>
+ <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>شات الحب</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نبض قلوبنا 💓</title>
+<meta name="description" content="نبض قلوبنا: دردشة عربية هادية وسهلة. غرف للكلام والتعارف ورسائل خاصة، للناس اللي عندها 18 سنة أو أكتر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <style>
-  :root { --main:#6c3ce0; --main2:#9b6bff; --bg:#f4f1fb; --dark:#2a2140; }
-  * { box-sizing:border-box; margin:0; padding:0; font-family:Tahoma, Arial, sans-serif; }
-  body { background:var(--bg); height:100vh; }
-  #login { display:flex; align-items:center; justify-content:center; height:100vh; background:linear-gradient(135deg,var(--main),var(--main2)); }
-  .box { background:#fff; padding:30px; border-radius:16px; width:90%; max-width:380px; text-align:center; }
-  .box h1 { color:var(--main); margin-bottom:20px; }
-  .box input[type=text], .box select { width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:10px; font-size:16px; }
-  .agree { display:flex; gap:8px; align-items:flex-start; text-align:right; font-size:13px; margin-bottom:12px; color:#444; }
-  .agree a { color:var(--main); }
-  .note { font-size:12px; color:#888; margin-bottom:12px; }
-  .box button { width:100%; padding:12px; background:var(--main); color:#fff; border:0; border-radius:10px; font-size:17px; cursor:pointer; }
-  #err { color:#d33; margin-top:10px; min-height:20px; }
-  #chat { display:none; height:100vh; }
-  .side { width:230px; background:var(--dark); color:#fff; padding:15px; overflow-y:auto; }
-  .side h3 { margin:15px 0 8px; font-size:14px; color:#b9a8e8; }
-  .room { padding:9px; border-radius:8px; cursor:pointer; margin-bottom:4px; }
-  .room:hover, .room.active { background:var(--main); }
-  .user { padding:5px 0; font-size:14px; }
-  .user::before { content:"🟢 "; font-size:10px; }
-  .side a { color:#b9a8e8; font-size:12px; display:block; margin-top:20px; }
-  .main { flex:1; display:flex; flex-direction:column; }
-  .top { background:var(--main); color:#fff; padding:14px; font-weight:bold; display:flex; gap:10px; align-items:center; }
-  #menuBtn { display:none; background:none; border:0; color:#fff; font-size:22px; cursor:pointer; }
-  #msgs { flex:1; overflow-y:auto; padding:15px; }
-  .msg { background:#fff; padding:8px 12px; border-radius:12px; margin-bottom:8px; max-width:75%; box-shadow:0 1px 2px #0001; word-wrap:break-word; }
-  .msg.mine { background:#e5dbff; margin-right:auto; }
-  .msg .n { color:var(--main); font-weight:bold; font-size:13px; }
-  .msg .f { font-size:11px; color:#999; margin-top:3px; display:flex; gap:10px; }
-  .msg .rep { color:#c55; cursor:pointer; background:none; border:0; font-size:11px; }
-  .system { text-align:center; color:#888; font-size:13px; margin:6px 0; }
-  .send { display:flex; padding:10px; background:#fff; gap:8px; }
-  .send input { flex:1; padding:12px; border:1px solid #ddd; border-radius:20px; font-size:16px; }
-  .send button { padding:0 20px; background:var(--main); color:#fff; border:0; border-radius:20px; cursor:pointer; }
-  @media (max-width:700px) {
-    .side { position:fixed; top:0; bottom:0; right:-240px; transition:.3s; z-index:9; }
-    .side.open { right:0; }
-    #menuBtn { display:block; }
-  }
+:root{--bg:#F7F5F2;--surface:#FFFFFF;--text:#24202A;--muted:#6E6878;--primary:#B4507A;--on-primary:#FFFFFF;--mine:#F5E6ED;--other:#FFFFFF;--line:#E8E3EA;--danger:#C0392B;--ok:#2E8A57;--soft:#F0ECF1}
+[data-theme=dark]{--bg:#121116;--surface:#1C1A21;--text:#ECE8F1;--muted:#A39DAD;--primary:#E08AAE;--on-primary:#1C1A21;--mine:#3A2532;--other:#24212A;--line:#2E2A35;--danger:#F08A7E;--ok:#6CCB94;--soft:#26232C}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+a{color:var(--primary)}
+.btn{background:var(--primary);color:var(--on-primary);border-radius:12px;padding:10px 18px;font-weight:600;min-height:44px}
+.btn2{border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;background:var(--surface)}
+.field{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:46px}
+.field:focus,#text:focus{outline:2px solid var(--primary);border-color:transparent}
+.muted{color:var(--muted)}.small{font-size:13px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;font-size:16px}
+.sheet-av{width:68px;height:68px;font-size:28px;margin:0 auto 8px}
+.center-screen{min-height:100dvh;display:grid;place-items:center;padding:24px}
+#loading{font-size:44px}
+#landing{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 22px;width:100%;max-width:400px;text-align:center}
+.logo{font-size:44px;line-height:1.2}
+.card h1{font-size:26px;font-weight:600;margin:6px 0 2px}
+.chk{display:flex;gap:10px;align-items:flex-start;text-align:start;font-size:14px;margin:14px 0;color:var(--muted)}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary);flex:none}
+.err{color:var(--danger);font-size:14px;min-height:22px;margin-top:8px}
+#app{height:100dvh;display:grid;grid-template-columns:300px minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr)}
+.pane,#side{background:var(--surface);display:flex;flex-direction:column;min-height:0}
+#side{border-inline-end:1px solid var(--line)}
+#onlinePane{border-inline-start:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:62px;background:var(--surface)}
+.ph h2{font-size:17px;font-weight:600;flex:1;min-width:0}
+.ttl{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.list{overflow-y:auto;flex:1;min-height:0}
+.item{display:flex;align-items:center;gap:12px;padding:10px 16px;width:100%;text-align:start;min-height:60px;border-bottom:1px solid var(--line)}
+.item:hover,.item.active{background:var(--soft)}
+.grow{flex:1;min-width:0}
+.t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:var(--primary);color:var(--on-primary);border-radius:999px;font-size:12px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;font-weight:600}
+.count{font-size:13px;color:var(--muted);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.sec{font-size:13px;color:var(--muted);padding:14px 16px 6px;font-weight:600;display:flex;gap:8px;align-items:center}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none}
+#chat{background:var(--bg)}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;min-height:0}
+#msgs>:first-child{margin-top:auto}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:80%;margin-top:14px;align-self:flex-end}
+.msg.mine{align-self:flex-start}
+.msg.cont{margin-top:4px}
+.msg.cont .av{visibility:hidden}
+.bub{background:var(--other);border:1px solid var(--line);border-radius:16px;padding:8px 14px;min-width:0}
+.mine .bub{background:var(--mine);border-color:transparent}
+.nm{font-size:13px;font-weight:600;cursor:pointer;display:block}
+.cont .nm{display:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-top:2px}
+.more{font-size:16px;color:var(--muted);padding:0 6px;margin-inline-start:auto;min-height:24px}
+audio{width:230px;max-width:100%;height:40px;display:block;margin:4px 0}
+.sys{align-self:center;font-size:13px;color:var(--muted);margin:16px 0;text-align:center}
+.loadmore{align-self:center;font-size:13px;color:var(--primary);padding:6px 12px}
+#composer{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#text{flex:1;resize:none;max-height:120px;padding:9px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);line-height:1.6;min-height:44px}
+#sendBtn{border-radius:22px;padding:0 18px}
+#recBar{display:flex;align-items:center;gap:8px;flex:1;color:var(--danger);font-weight:600;min-height:44px}
+.notice{padding:14px 16px;text-align:center;color:var(--muted);font-size:14px;background:var(--surface);border-top:1px solid var(--line)}
+#meBody{padding:16px;overflow-y:auto;flex:1;width:100%;max-width:560px;margin:0 auto}
+.lbl{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
+.sw.on{border-color:var(--text)}
+.row2{display:flex;gap:8px;margin-top:10px}.row2>*{flex:1}
+#sheetBg{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:var(--surface);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom));max-height:85dvh;overflow-y:auto}
+.sheet-h{font-size:17px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:start;padding:13px 4px;border-bottom:1px solid var(--line);min-height:48px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+#tabs{display:none}
+@media(min-width:900px){
+  #side{grid-column:1;grid-row:1}
+  #chat,#mePane{grid-column:2;grid-row:1}
+  #onlinePane{grid-column:3;grid-row:1}
+  #app[data-view=me] #chat{display:none}
+  #app:not([data-view=me]) #mePane{display:none}
+  .back{display:none!important}
+  #sheetBg{align-items:center}#sheet{border-radius:20px}
+}
+@media(max-width:899px){
+  #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  #side,#onlinePane,#chat,#mePane{grid-column:1;grid-row:1}
+  #app:not([data-view=side]) #side,#app:not([data-view=online]) #onlinePane,#app:not([data-view=chat]) #chat,#app:not([data-view=me]) #mePane{display:none}
+  #side[data-sub=rooms] .sec-pms,#side[data-sub=pms] .sec-rooms{display:none}
+  #tabs{display:flex;grid-row:2;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  #app[data-view=chat] #tabs{display:none}
+  #tabs button{flex:1;padding:6px 0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;min-height:58px;position:relative}
+  #tabs button.on{color:var(--primary);font-weight:600}
+  #tabs .ti{font-size:20px;line-height:1.4}
+  #tabs .badge{position:absolute;top:4px;left:calc(50% - 26px)}
+  .msg{max-width:88%}
+}
 </style>
 </head>
 <body>
 
-<div id="login">
-  <div class="box">
-    <h1>💜 شات الحب</h1>
-    <input type="text" id="nameInput" placeholder="اكتب اسمك" maxlength="20">
-    <select id="roomSelect"></select>
-    <label class="agree">
-      <input type="checkbox" id="agree">
-      <span>عمري 18 سنة أو أكتر، وموافق على <a href="/policy.html" target="_blank">شروط الاستخدام وسياسة الخصوصية</a></span>
-    </label>
-    <div class="note">الرسايل بتتحفظ 7 أيام بس، والإدارة بتراجع الرسايل اللي بيتبلّغ عنها.</div>
-    <button id="joinBtn">ادخل الشات</button>
-    <div id="err"></div>
-  </div>
+<div id="loading" class="center-screen">💓</div>
+
+<div id="landing" hidden>
+  <form class="card" id="regForm">
+    <div class="logo">💓</div>
+    <h1>نبض قلوبنا</h1>
+    <p class="muted">دردشة عربية هادية… اتكلم وتعرّف براحتك</p>
+    <p class="small" id="liveCount" style="color:var(--primary);font-weight:600;margin-top:6px">&nbsp;</p>
+    <input class="field" id="nick" maxlength="20" placeholder="اختار اسم مستعار" autocomplete="off" style="margin-top:16px">
+    <label class="chk"><input type="checkbox" id="adult"><span>عندي 18 سنة أو أكتر، وموافق على <a href="/rules" target="_blank">القوانين</a> و<a href="/privacy" target="_blank">الخصوصية</a></span></label>
+    <button class="btn" id="regBtn" style="width:100%">ادخل الدردشة</button>
+    <div class="err" id="regErr"></div>
+    <p class="small muted">مش محتاج إيميل ولا باسورد. اسمك بيتحجز للجهاز ده.</p>
+  </form>
 </div>
 
-<div id="chat">
-  <div class="side" id="side">
-    <h3>الغرف</h3>
-    <div id="roomList"></div>
-    <h3>المتواجدين</h3>
-    <div id="userList"></div>
-    <a href="/policy.html" target="_blank">الشروط وسياسة الخصوصية</a>
-  </div>
-  <div class="main">
-    <div class="top"><button id="menuBtn">☰</button><span id="roomTitle"></span></div>
-    <div id="msgs"></div>
-    <div class="send">
-      <input id="msgInput" placeholder="اكتب رسالتك..." maxlength="500">
-      <button id="sendBtn">إرسال</button>
-    </div>
-  </div>
+<div id="bannedBox" class="center-screen" hidden>
+  <div class="card"><div class="logo">⛔</div><h1>تم حظرك</h1><p class="muted" id="banText"></p><p class="small muted" style="margin-top:12px">لو شايف إن ده غلط، تواصل مع الإدارة.</p></div>
 </div>
+
+<div id="app" hidden data-view="chat">
+  <aside id="side" data-sub="rooms">
+    <div class="ph"><span style="font-size:24px">💓</span><h2>نبض قلوبنا</h2><button id="meBtn" aria-label="ملفي"></button></div>
+    <div class="list">
+      <div class="sec-rooms"><div class="sec">الغرف</div><div id="roomList"></div></div>
+      <div class="sec-pms"><div class="sec">الرسايل الخاصة <span class="badge pmBadge" hidden></span></div><div id="pmList"></div></div>
+    </div>
+  </aside>
+
+  <section id="chat" class="pane">
+    <div class="ph"><button class="ic back" id="backBtn" aria-label="رجوع">→</button><div id="chatTitle" class="ttl"></div><div id="chatAct"></div></div>
+    <div id="msgs"></div>
+    <div id="pmNotice" class="notice" hidden></div>
+    <div id="composer">
+      <button class="ic" id="micBtn" aria-label="رسالة صوتية">🎙️</button>
+      <button class="ic" id="recCancel" aria-label="إلغاء التسجيل" hidden>✖</button>
+      <div id="recBar" hidden>🔴 بيسجّل… <span id="recTime">0:00</span></div>
+      <textarea id="text" rows="1" maxlength="1000" placeholder="اكتب رسالتك…"></textarea>
+      <button class="btn" id="sendBtn">إرسال</button>
+    </div>
+  </section>
+
+  <section id="mePane" class="pane">
+    <div class="ph"><button class="ic" id="meBack" aria-label="رجوع">→</button><h2>ملفي</h2></div>
+    <div id="meBody"></div>
+  </section>
+
+  <aside id="onlinePane" class="pane">
+    <div class="ph"><h2 id="onlineTitle">المتواجدين</h2></div>
+    <div style="padding:10px 12px"><input class="field" id="onlineSearch" placeholder="ابحث عن اسم"></div>
+    <div class="list" id="onlineList"></div>
+  </aside>
+
+  <nav id="tabs">
+    <button data-tab="rooms"><span class="ti">💬</span>الغرف</button>
+    <button data-tab="pms"><span class="ti">✉️</span>الخاص<span class="badge pmBadge" hidden></span></button>
+    <button data-tab="online"><span class="ti">👥</span>المتواجدين</button>
+    <button data-tab="me"><span class="ti">👤</span>أنا</button>
+  </nav>
+</div>
+
+<div id="sheetBg" hidden><div id="sheet"></div></div>
+<div id="toast" hidden></div>
 
 <script src="/socket.io/socket.io.js"></script>
 <script>
-const socket = io();
-let me = null;
 const $ = id => document.getElementById(id);
+const socket = io();
+const COUNTRIES = ['مصر','السعودية','الإمارات','الكويت','قطر','البحرين','عُمان','الأردن','فلسطين','لبنان','سوريا','العراق','اليمن','ليبيا','تونس','الجزائر','المغرب','السودان','موريتانيا','الصومال','أخرى'];
+const REASONS = ['إساءة أو شتيمة','تحرش أو كلام غير لائق','إزعاج أو سبام','عضو باين إنه أقل من 18','حاجة تانية'];
+const S = { me: null, rooms: [], online: [], ignores: new Set(), convs: new Map(), colors: [], mode: null, room: null, pm: null };
 
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+let token = load('token');
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function avatar(u, cls) { const a = el('div', 'av' + (cls ? ' ' + cls : ''), (u.nickname || '?').trim().charAt(0)); a.style.background = u.color || '#888'; return a; }
+let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+const fmtTime = t => new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+function fmtDay(t) {
+  const d = new Date(t), n = new Date(), y = new Date(); y.setDate(n.getDate() - 1);
+  if (d.toDateString() === n.toDateString()) return fmtTime(t);
+  if (d.toDateString() === y.toDateString()) return 'أمس';
+  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+}
+const isDesktop = () => matchMedia('(min-width:900px)').matches;
+function setTheme(t) { document.documentElement.dataset.theme = t; store('theme', t); }
+let ac; function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 700; g.gain.value = .04; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .12); } catch (e) {} }
+
+socket.on('count', n => $('liveCount').textContent = n > 0 ? n + ' متواجد دلوقتي 💬' : 'كن أول الحاضرين 💓');
+socket.on('connect', () => {
+  if (!token) return showLanding();
+  socket.emit('auth', { token }, res => {
+    if (res.banned) return showBanned(res.banned);
+    if (res.error) { token = null; store('token', null); return showLanding(); }
+    start(res);
+  });
+});
+socket.on('disconnect', reason => { if (S.me && reason !== 'io server disconnect') toast('النت فصل… بنحاول نرجع'); });
+socket.on('banned', showBanned);
+function showLanding() { $('loading').hidden = true; $('app').hidden = true; $('landing').hidden = false; }
+function showBanned(b) {
+  ['loading', 'landing', 'app'].forEach(id => $(id).hidden = true);
+  $('bannedBox').hidden = false;
+  $('banText').textContent = (b.until ? 'لحد ' + new Date(b.until).toLocaleString('ar-EG') : 'حظر دايم') + (b.reason ? ' · السبب: ' + b.reason : '');
+}
+$('regForm').onsubmit = e => {
+  e.preventDefault(); $('regErr').textContent = '';
+  if (!$('adult').checked) return $('regErr').textContent = 'لازم تأكد إن سنك 18 سنة أو أكتر وتوافق على القوانين';
+  $('regBtn').disabled = true;
+  socket.emit('register', { nickname: $('nick').value, adult: true }, res => {
+    $('regBtn').disabled = false;
+    if (res.banned) return showBanned(res.banned);
+    if (res.error) return $('regErr').textContent = res.error;
+    token = res.token; store('token', token); start(res);
+  });
+};
+
+function start(res) {
+  const first = !S.me;
+  S.me = res.me; S.rooms = res.rooms; S.online = res.online; S.ignores = new Set(res.ignores); S.colors = res.colors;
+  $('loading').hidden = true; $('landing').hidden = true; $('app').hidden = false;
+  renderMeBtn(); renderRooms(); renderOnline(); loadConvs();
+  if (first) setView(isDesktop() ? 'chat' : 'side', 'rooms');
+  if (S.mode === 'pm' && S.pm) openPM(S.pm.other.id, true);
+  else if (S.room || isDesktop()) { const r = S.rooms.find(x => x.id === (S.room || load('room'))) || S.rooms[0]; if (r) joinRoom(r.id, false); }
+}
+
+function setView(v, sub) {
+  $('app').dataset.view = v;
+  if (sub) $('side').dataset.sub = sub;
+  const cur = v === 'side' ? $('side').dataset.sub : v;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === cur));
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  const t = b.dataset.tab;
+  if (t === 'rooms' || t === 'pms') setView('side', t); else if (t === 'online') setView('online'); else openMe();
+});
+$('backBtn').onclick = () => setView('side', S.mode === 'pm' ? 'pms' : 'rooms');
+$('meBack').onclick = () => isDesktop() ? setView('chat') : setView('side', 'rooms');
+$('meBtn').onclick = openMe;
+function renderMeBtn() { const b = $('meBtn'); b.innerHTML = ''; b.appendChild(avatar(S.me)); }
+
+const roomCount = id => S.online.filter(u => u.room === id).length;
+function renderRooms() {
+  const box = $('roomList'); box.innerHTML = '';
+  S.rooms.forEach(r => {
+    const b = el('button', 'item' + (S.mode === 'room' && S.room === r.id ? ' active' : ''));
+    const ic = el('div', 'av', r.icon); ic.style.background = 'var(--soft)'; ic.style.fontSize = '20px';
+    const g = el('div', 'grow'); g.append(el('div', 't1', r.name + (r.locked ? ' 🔒' : '')), el('div', 't2', r.desc));
+    b.append(ic, g, el('span', 'count', roomCount(r.id) + ' 👤'));
+    b.onclick = () => joinRoom(r.id, true);
+    box.appendChild(b);
+  });
+}
+let joinSeq = 0;
+function joinRoom(id, show) {
+  const seq = ++joinSeq;
+  socket.emit('join', { roomId: id }, res => {
+    if (seq !== joinSeq) return;
+    if (res.error) return toast(res.error);
+    S.mode = 'room'; S.room = id; S.pm = null; store('room', id);
+    setChatHeader(); resetMsgs(res.messages); renderRooms(); renderConvs();
+    $('composer').hidden = false; $('pmNotice').hidden = true;
+    if (show) setView('chat');
+  });
+}
+socket.on('msg', m => { if (S.mode === 'room' && m.roomId === S.room) appendMsg(m); });
+socket.on('msg:del', id => { const n = document.querySelector('.msg[data-id="' + id + '"]'); if (n) n.remove(); });
+socket.on('room:cleared', () => { if (S.mode === 'room') resetMsgs([]); });
 socket.on('rooms', rooms => {
-  $('roomSelect').innerHTML = ''; $('roomList').innerHTML = '';
-  rooms.forEach(r => {
-    const o = document.createElement('option'); o.textContent = r; $('roomSelect').appendChild(o);
-    const d = document.createElement('div'); d.className = 'room'; d.textContent = '# ' + r; d.dataset.room = r;
-    d.onclick = () => { socket.emit('switchRoom', r); $('side').classList.remove('open'); };
-    $('roomList').appendChild(d);
-  });
+  S.rooms = rooms; if (!S.me) return;
+  renderRooms(); renderOnline();
+  if (S.mode === 'room' && !rooms.find(r => r.id === S.room)) { toast('الغرفة دي اتشالت'); if (rooms[0]) joinRoom(rooms[0].id, false); }
+  else setChatHeader();
 });
 
-function setRoom(room) {
-  $('roomTitle').textContent = room;
-  document.querySelectorAll('.room').forEach(d => d.classList.toggle('active', d.dataset.room === room));
-}
-
-function join() {
-  if (!$('agree').checked) return $('err').textContent = 'لازم توافق على الشروط الأول';
-  socket.emit('join', { name: $('nameInput').value, room: $('roomSelect').value, agree: true }, res => {
-    if (res.error) return $('err').textContent = res.error;
-    me = res;
-    $('login').style.display = 'none';
-    $('chat').style.display = 'flex';
-    setRoom(res.room);
-    $('msgInput').focus();
-  });
-}
-$('joinBtn').onclick = join;
-$('nameInput').onkeydown = e => { if (e.key === 'Enter') join(); };
-
-function send() {
-  const t = $('msgInput').value.trim();
-  if (!t) return;
-  socket.emit('message', t);
-  $('msgInput').value = '';
-}
-$('sendBtn').onclick = send;
-$('msgInput').onkeydown = e => { if (e.key === 'Enter') send(); };
-$('menuBtn').onclick = () => $('side').classList.toggle('open');
-
-function add(el) { $('msgs').appendChild(el); $('msgs').scrollTop = $('msgs').scrollHeight; }
-
-function renderMsg(m) {
-  const mine = me && m.name === me.name;
-  const d = document.createElement('div');
-  d.className = 'msg' + (mine ? ' mine' : '');
-  d.dataset.id = m.id;
-  const n = document.createElement('div'); n.className = 'n'; n.textContent = m.name;
-  const t = document.createElement('div'); t.textContent = m.text;
-  const f = document.createElement('div'); f.className = 'f';
-  const tm = document.createElement('span');
-  tm.textContent = new Date(m.time).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-  f.appendChild(tm);
-  if (!mine) {
-    const rb = document.createElement('button'); rb.className = 'rep'; rb.textContent = '⚠️ إبلاغ';
-    rb.onclick = () => {
-      if (!confirm('عاوز تبلّغ الإدارة عن الرسالة دي؟')) return;
-      socket.emit('report', m.id, res => { alert(res.error || 'تم إرسال البلاغ للإدارة، شكرًا'); rb.remove(); });
-    };
-    f.appendChild(rb);
+function setChatHeader() {
+  const h = $('chatTitle'), act = $('chatAct'); h.innerHTML = ''; act.innerHTML = ''; h.onclick = null; h.style.cursor = '';
+  if (S.mode === 'room') {
+    const r = S.rooms.find(x => x.id === S.room); if (!r) return;
+    const ic = el('div', 'av', r.icon); ic.style.background = 'var(--soft)'; ic.style.fontSize = '20px';
+    const g = el('div', 'grow'); g.append(el('div', 't1', r.name + (r.locked ? ' 🔒' : '')), el('div', 't2', ''));
+    h.append(ic, g);
+  } else if (S.mode === 'pm') {
+    const u = S.pm.other;
+    const g = el('div', 'grow'); g.append(el('div', 't1', u.nickname), el('div', 't2', ''));
+    h.append(avatar(u), g); h.style.cursor = 'pointer'; h.onclick = () => openProfile(u.id);
+    const mo = el('button', 'ic', '⋯'); mo.setAttribute('aria-label', 'خيارات'); mo.onclick = () => openProfile(u.id); act.appendChild(mo);
   }
-  d.append(n, t, f);
-  add(d);
+  updateChatSub();
+}
+function updateChatSub() {
+  const sub = $('chatTitle').querySelector('.t2'); if (!sub) return;
+  if (S.mode === 'room') sub.textContent = roomCount(S.room) + ' متواجد';
+  else if (S.pm) sub.textContent = S.online.some(u => u.id === S.pm.other.id) ? 'متصل دلوقتي 🟢' : 'مش متصل';
 }
 
-socket.on('history', list => { $('msgs').innerHTML = ''; list.forEach(renderMsg); });
-socket.on('message', renderMsg);
-socket.on('system', text => { const d = document.createElement('div'); d.className = 'system'; d.textContent = text; add(d); });
-socket.on('users', list => {
-  $('userList').innerHTML = '';
-  list.forEach(u => { const d = document.createElement('div'); d.className = 'user'; d.textContent = u; $('userList').appendChild(d); });
+let lastKey = null, lastTime = 0;
+function resetMsgs(list) {
+  const box = $('msgs'); box.innerHTML = ''; lastKey = null; lastTime = 0;
+  if (list.length >= 50) box.appendChild(loadMoreBtn());
+  if (!list.length) box.appendChild(el('div', 'sys empty', S.mode === 'room' ? 'الغرفة هادية… ابدأ إنت الكلام 💬' : 'ابدأ المحادثة، قول أهلًا 👋'));
+  list.forEach(m => { const n = buildMsg(m); if (n) box.appendChild(n); });
+  box.scrollTop = box.scrollHeight;
+}
+function loadMoreBtn() { const b = el('button', 'loadmore', 'عرض رسايل أقدم'); b.onclick = loadMore; return b; }
+function loadMore() {
+  const box = $('msgs'), first = box.querySelector('.msg'); if (!first) return;
+  const before = first.dataset.time;
+  const [ev, data] = S.mode === 'room' ? ['more', { roomId: S.room, before }] : ['pm:more', { convId: S.pm.convId, before }];
+  socket.emit(ev, data, res => {
+    const btn = box.querySelector('.loadmore'); if (btn) btn.remove();
+    const h = box.scrollHeight, k = lastKey, t = lastTime; lastKey = null; lastTime = 0;
+    const frag = document.createDocumentFragment();
+    if (res.messages.length >= 50) frag.appendChild(loadMoreBtn());
+    res.messages.forEach(m => { const n = buildMsg(m); if (n) frag.appendChild(n); });
+    lastKey = k; lastTime = t;
+    box.prepend(frag); box.scrollTop = box.scrollHeight - h;
+  });
+}
+function buildMsg(m) {
+  const pm = !!m.convId, fromId = pm ? m.from : m.userId;
+  if (!pm && S.ignores.has(fromId)) return null;
+  const mine = fromId === S.me.id, t = new Date(m.time).getTime();
+  const cont = lastKey === fromId && t - lastTime < 180000;
+  lastKey = fromId; lastTime = t;
+  const row = el('div', 'msg' + (mine ? ' mine' : '') + (cont ? ' cont' : ''));
+  row.dataset.id = m.id; row.dataset.time = m.time;
+  const user = pm ? (mine ? S.me : S.pm.other) : { id: m.userId, nickname: m.nickname, color: m.color };
+  const bub = el('div', 'bub');
+  if (!mine && !pm) { const n = el('span', 'nm', m.nickname); n.style.color = m.color; n.onclick = () => openProfile(m.userId); bub.appendChild(n); }
+  if (m.text) bub.appendChild(el('div', 'tx', m.text));
+  if (m.audio) { const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.src = m.audio; bub.appendChild(a); }
+  const meta = el('div', 'meta'); meta.appendChild(el('span', null, fmtTime(m.time)));
+  if (pm && mine) meta.appendChild(el('span', 'seen', m.read ? '✓✓ اتقرت' : '✓'));
+  if (!mine && m.userId !== 'bot') { const mo = el('button', 'more', '⋯'); mo.setAttribute('aria-label', 'خيارات الرسالة'); mo.onclick = () => msgMenu(m, user); meta.appendChild(mo); }
+  bub.appendChild(meta);
+  if (!mine && !pm) { const av = avatar(user); av.style.cursor = 'pointer'; av.onclick = () => openProfile(m.userId); row.append(bub, av); }
+  else row.appendChild(bub);
+  return row;
+}
+function appendMsg(m) {
+  const box = $('msgs'), empty = box.querySelector('.sys.empty'); if (empty) empty.remove();
+  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 150;
+  const n = buildMsg(m); if (!n) return;
+  box.appendChild(n);
+  if (near || n.classList.contains('mine')) box.scrollTop = box.scrollHeight;
+}
+
+const ta = $('text');
+ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; });
+ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && isDesktop()) { e.preventDefault(); sendText(); } });
+$('sendBtn').onclick = () => { if (rec && rec.state === 'recording') rec.stop(); else sendText(); };
+function sendText() { const text = ta.value.trim(); if (!text) return; send({ text }); ta.value = ''; ta.style.height = 'auto'; ta.focus(); }
+function send(c) {
+  if (S.mode === 'room') socket.emit('msg', c, res => { if (res && res.error) toast(res.error); });
+  else if (S.mode === 'pm') socket.emit('pm:send', { ...c, to: S.pm.other.id }, res => { if (res.error) return toast(res.error); if (!S.pm.convId) S.pm.convId = res.convId; });
+}
+
+let rec = null, chunks = [], recTimer = null, recStart = 0, recCancel = false;
+$('micBtn').onclick = async () => {
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast('المتصفح ده مش بيدعم التسجيل');
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast('لازم تسمح باستخدام المايك'); }
+  const type = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported(t));
+  rec = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+  chunks = []; recCancel = false;
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer); showRec(false);
+    if (recCancel || !chunks.length) return;
+    if (Date.now() - recStart < 800) return toast('التسجيل قصير أوي');
+    const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+    if (blob.size > 650000) return toast('التسجيل طويل، خليه أقل من دقيقة');
+    const fr = new FileReader(); fr.onload = () => send({ text: '', audio: fr.result }); fr.readAsDataURL(blob);
+  };
+  rec.start(); recStart = Date.now(); showRec(true);
+  recTimer = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000); $('recTime').textContent = '0:' + String(s).padStart(2, '0'); if (s >= 60) rec.stop(); }, 250);
+};
+$('recCancel').onclick = () => { recCancel = true; if (rec && rec.state !== 'inactive') rec.stop(); };
+function showRec(on) { $('recBar').hidden = !on; ta.hidden = on; $('micBtn').hidden = on; $('recCancel').hidden = !on; }
+
+function renderOnline() {
+  const q = $('onlineSearch').value.trim().toLowerCase(), box = $('onlineList'); box.innerHTML = '';
+  $('onlineTitle').textContent = 'المتواجدين (' + S.online.length + ')';
+  S.online.filter(u => !q || u.nickname.toLowerCase().includes(q)).sort((a, b) => a.nickname.localeCompare(b.nickname, 'ar')).forEach(u => {
+    const b = el('button', 'item'), room = S.rooms.find(r => r.id === u.room);
+    const g = el('div', 'grow');
+    g.append(el('div', 't1', u.nickname + (u.id === S.me.id ? ' (إنت)' : '') + (S.ignores.has(u.id) ? ' 🙈' : '')), el('div', 't2', [u.country, room ? room.icon + ' ' + room.name : ''].filter(Boolean).join(' · ')));
+    b.append(avatar(u), g, el('span', 'dot'));
+    b.onclick = () => openProfile(u.id);
+    box.appendChild(b);
+  });
+}
+$('onlineSearch').oninput = renderOnline;
+socket.on('online', l => { S.online = l; if (S.me) { renderOnline(); renderRooms(); updateChatSub(); } });
+
+function openSheet(build) { const s = $('sheet'); s.innerHTML = ''; build(s); $('sheetBg').hidden = false; }
+function closeSheet() { $('sheetBg').hidden = true; }
+$('sheetBg').onclick = e => { if (e.target.id === 'sheetBg') closeSheet(); };
+function center(n) { n.style.textAlign = 'center'; return n; }
+function openProfile(id) {
+  if (id === S.me.id) { closeSheet(); return openMe(); }
+  const show = (u, on) => openSheet(s => {
+    s.appendChild(avatar(u, 'sheet-av'));
+    const n = center(el('div', null, u.nickname)); n.style.cssText += ';font-size:20px;font-weight:600'; s.appendChild(n);
+    s.appendChild(center(el('div', 'muted small', [u.country, on ? 'متصل دلوقتي 🟢' : 'مش متصل'].filter(Boolean).join(' · '))));
+    if (u.bio) { const p = center(el('p', null, u.bio)); p.style.marginTop = '8px'; s.appendChild(p); }
+    const row = el('div', 'row2');
+    if (u.id !== 'bot') {
+      const pmB = el('button', 'btn', '✉️ رسالة خاصة'); pmB.style.cssText = 'width:100%;margin-top:16px'; pmB.onclick = () => { closeSheet(); openPM(u.id); };
+      s.appendChild(pmB);
+      const ig = S.ignores.has(u.id);
+      const igB = el('button', 'btn2', ig ? 'إلغاء التجاهل' : '🙈 تجاهل'); igB.onclick = () => toggleIgnore(u.id, !ig, u.nickname);
+      row.appendChild(igB);
+    }
+    const cl = el('button', 'btn2', 'إغلاق'); cl.onclick = closeSheet;
+    row.appendChild(cl); s.appendChild(row);
+  });
+  const o = S.online.find(x => x.id === id); if (o) return show(o, true);
+  socket.emit('user:get', { id }, res => { if (res.error) return toast(res.error); show(res.user, res.online); });
+}
+function toggleIgnore(id, on, name) {
+  socket.emit('ignore', { id, on }, res => {
+    if (res.error) return toast(res.error);
+    S.ignores = new Set(res.ignores); closeSheet();
+    toast(on ? 'تم تجاهل ' + name + '، مش هتشوف رسايله' : 'رجعت تشوف رسايل ' + name);
+    renderOnline();
+    if (S.mode === 'room') joinRoom(S.room, false);
+    if (S.mode === 'pm' && S.pm && S.pm.other.id === id) openPM(id, true);
+    if ($('app').dataset.view === 'me') renderMe();
+  });
+}
+function msgMenu(m, user) {
+  openSheet(s => {
+    s.appendChild(el('div', 'sheet-h', 'خيارات الرسالة'));
+    if (!m.convId) { const p = el('button', 'opt', '👤 ملف ' + user.nickname); p.onclick = () => openProfile(user.id); s.appendChild(p); }
+    const r = el('button', 'opt', '⚠️ إبلاغ عن الرسالة'); r.onclick = () => reportMenu(m); s.appendChild(r);
+    const c = el('button', 'opt', 'إلغاء'); c.onclick = closeSheet; s.appendChild(c);
+  });
+}
+function reportMenu(m) {
+  openSheet(s => {
+    s.appendChild(el('div', 'sheet-h', 'ليه بتبلّغ عن الرسالة دي؟'));
+    REASONS.forEach(r => {
+      const b = el('button', 'opt', r);
+      b.onclick = () => socket.emit('report', { type: m.convId ? 'private' : 'public', messageId: m.id, reason: r }, res => { closeSheet(); toast(res.error || 'وصل بلاغك للإدارة، شكرًا 💜'); });
+      s.appendChild(b);
+    });
+    const c = el('button', 'opt', 'إلغاء'); c.onclick = closeSheet; s.appendChild(c);
+  });
+}
+
+function loadConvs() { socket.emit('pm:list', {}, res => { S.convs = new Map((res.convs || []).map(c => [c.other.id, c])); renderConvs(); }); }
+function renderConvs() {
+  const box = $('pmList'); box.innerHTML = '';
+  const list = [...S.convs.values()].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+  let total = 0;
+  if (!list.length) { const e = el('div', 'muted small', 'لسه مفيش رسايل خاصة. دوس على اسم أي حد وابعتله 💌'); e.style.padding = '12px 16px'; box.appendChild(e); }
+  list.forEach(c => {
+    total += c.unread;
+    const b = el('button', 'item' + (S.mode === 'pm' && S.pm && S.pm.other.id === c.other.id ? ' active' : ''));
+    const g = el('div', 'grow');
+    g.append(el('div', 't1', c.other.nickname), el('div', 't2', c.last ? (c.last.from === S.me.id ? 'إنت: ' : '') + c.last.text : ''));
+    const side = el('div'); side.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;gap:4px';
+    side.appendChild(el('span', 'count', c.last ? fmtDay(c.last.at) : ''));
+    if (c.unread) side.appendChild(el('span', 'badge', c.unread));
+    b.append(avatar(c.other), g, side);
+    b.onclick = () => openPM(c.other.id);
+    box.appendChild(b);
+  });
+  document.querySelectorAll('.pmBadge').forEach(x => { x.textContent = total; x.hidden = !total; });
+  document.title = (total ? '(' + total + ') ' : '') + 'نبض قلوبنا 💓';
+}
+let pmSeq = 0;
+function openPM(id, silent) {
+  const seq = ++pmSeq;
+  socket.emit('pm:open', { with: id }, res => {
+    if (seq !== pmSeq) return;
+    if (res.error) return toast(res.error);
+    S.mode = 'pm'; S.pm = { other: res.other, convId: res.convId };
+    const c = S.convs.get(id); if (c) c.unread = 0;
+    setChatHeader(); resetMsgs(res.messages); renderConvs(); renderRooms();
+    const blocked = S.ignores.has(id) || !res.canSend;
+    $('composer').hidden = blocked; $('pmNotice').hidden = !blocked;
+    $('pmNotice').textContent = S.ignores.has(id) ? 'إنت متجاهل العضو ده. شيل التجاهل من ملفه علشان تكلمه.' : 'العضو ده قافل الرسايل الخاصة.';
+    if (!silent) setView('chat');
+  });
+}
+socket.on('pm', ({ msg, conv }) => {
+  const open = S.mode === 'pm' && S.pm && S.pm.other.id === conv.other.id;
+  const viewing = open && !document.hidden && $('app').dataset.view === 'chat';
+  if (open) {
+    if (!S.pm.convId) S.pm.convId = msg.convId;
+    appendMsg(msg);
+    if (msg.from !== S.me.id && viewing) { socket.emit('pm:read', { convId: msg.convId }); conv.unread = 0; }
+  }
+  S.convs.set(conv.other.id, conv); renderConvs();
+  if (msg.from !== S.me.id && !viewing) beep();
 });
-socket.on('switched', data => { setRoom(data.room); $('msgs').innerHTML = ''; data.history.forEach(renderMsg); });
-socket.on('deleted', id => { const el = document.querySelector('.msg[data-id="' + id + '"]'); if (el) el.remove(); });
-socket.on('cleared', () => { $('msgs').innerHTML = ''; });
-socket.on('kicked', () => { alert('تم طردك من الشات بواسطة الإدارة'); location.reload(); });
+socket.on('pm:seen', ({ convId }) => { if (S.pm && S.pm.convId === convId) document.querySelectorAll('#msgs .seen').forEach(s => s.textContent = '✓✓ اتقرت'); });
+socket.on('pm:del', ({ id }) => { const n = document.querySelector('.msg[data-id="' + id + '"]'); if (n) n.remove(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && S.mode === 'pm' && S.pm && S.pm.convId) {
+    socket.emit('pm:read', { convId: S.pm.convId });
+    const c = S.convs.get(S.pm.other.id); if (c && c.unread) { c.unread = 0; renderConvs(); }
+  }
+});
+
+function openMe() { renderMe(); setView('me'); }
+function renderMe() {
+  const box = $('meBody'), u = S.me; box.innerHTML = '';
+  const top = el('div'); top.style.cssText = 'text-align:center;padding:8px 0';
+  const av = avatar(u, 'sheet-av'); const nm = el('div', null, u.nickname); nm.style.cssText = 'font-size:20px;font-weight:600';
+  top.append(av, nm); box.appendChild(top);
+
+  box.appendChild(el('label', 'lbl', 'لون صورتك'));
+  const cr = el('div', 'colors'); cr.dataset.v = u.color;
+  S.colors.forEach(c => {
+    const b = el('button', 'sw' + (c === u.color ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', 'لون');
+    b.onclick = () => { cr.querySelectorAll('.sw').forEach(x => x.classList.remove('on')); b.classList.add('on'); cr.dataset.v = c; av.style.background = c; };
+    cr.appendChild(b);
+  });
+  box.appendChild(cr);
+
+  box.appendChild(el('label', 'lbl', 'بلدك'));
+  const sel = el('select', 'field');
+  ['', ...COUNTRIES].forEach(c => { const o = el('option', null, c || 'اختار بلدك'); o.value = c; if (c === u.country) o.selected = true; sel.appendChild(o); });
+  box.appendChild(sel);
+
+  box.appendChild(el('label', 'lbl', 'نبذة عنك'));
+  const bio = el('textarea', 'field'); bio.maxLength = 150; bio.rows = 3; bio.value = u.bio; bio.placeholder = 'مثلًا: بحب القراءة والقهوة';
+  box.appendChild(bio);
+
+  const pv = el('label', 'chk'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = u.allowPrivate;
+  pv.append(cb, el('span', null, 'أي حد يقدر يبعتلي رسالة خاصة')); box.appendChild(pv);
+
+  const save = el('button', 'btn', 'حفظ'); save.style.width = '100%';
+  save.onclick = () => socket.emit('profile', { color: cr.dataset.v, country: sel.value, bio: bio.value, allowPrivate: cb.checked }, res => {
+    if (res.error) return toast(res.error);
+    S.me = res.me; renderMeBtn(); toast('اتحفظ ✓');
+  });
+  box.appendChild(save);
+
+  box.appendChild(el('label', 'lbl', 'الوضع الليلي'));
+  const th = el('button', 'btn2', document.documentElement.dataset.theme === 'dark' ? '☀️ رجّعه فاتح' : '🌙 شغّل الوضع الليلي'); th.style.width = '100%';
+  th.onclick = () => { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); renderMe(); };
+  box.appendChild(th);
+
+  box.appendChild(el('label', 'lbl', 'الناس اللي متجاهلهم'));
+  const ig = el('div'); ig.appendChild(el('div', 'muted small', '…')); box.appendChild(ig);
+  socket.emit('ignores:list', {}, res => {
+    ig.innerHTML = '';
+    if (!res.users || !res.users.length) return ig.appendChild(el('div', 'muted small', 'مفيش حد'));
+    res.users.forEach(x => {
+      const r = el('div', 'item'); r.style.padding = '8px 0';
+      const un = el('button', 'btn2', 'إلغاء'); un.onclick = () => toggleIgnore(x.id, false, x.nickname);
+      r.append(avatar(x), el('div', 'grow', x.nickname), un); ig.appendChild(r);
+    });
+  });
+
+  const links = el('p', 'small muted'); links.style.cssText = 'text-align:center;margin:24px 0 8px';
+  const a1 = el('a', null, 'القوانين'); a1.href = '/rules'; a1.target = '_blank';
+  const a2 = el('a', null, 'الخصوصية'); a2.href = '/privacy'; a2.target = '_blank';
+  links.append(a1, ' · ', a2); box.appendChild(links);
+}
 </script>
 </body>
 </html>
